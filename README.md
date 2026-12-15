@@ -242,6 +242,7 @@ In order to produce a uniquely identifiable distribution:
 Feedstock Maintainers
 =====================
 
+* [@elcarpenterNOAA](https://github.com/elcarpenterNOAA/)
 * [@ilaflott](https://github.com/ilaflott/)
 * [@maddenp-cu](https://github.com/maddenp-cu/)
 
