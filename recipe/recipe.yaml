@@ -2,7 +2,6 @@ schema_version: 1
 
 context:
   version: "2.23.0"
-  python_min: "3.11"
 
 package:
   name: uwtools
@@ -52,7 +51,9 @@ tests:
         - uwtools.api.template
         - uwtools.cli
       pip_check: true
-      python_version: ${{ python_min }}.*
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
   - script:
       - uw --version
       - uw --help
