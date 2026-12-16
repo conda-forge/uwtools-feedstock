@@ -32,6 +32,7 @@ requirements:
     - setuptools
   run:
     - ecflow >=5.18,<5.20
+    - f90nml >=1.4,<1.6
     - iotaa >=1.7,<1.9
     - jinja2 >=3.0,<3.2
     - jsonschema >=4.17,<4.27
@@ -60,13 +61,13 @@ tests:
         - ${{ python_min }}.*
         - "*"
   - script:
-      # Check run requirements vs upstream meta.json:
-      - python check_run_deps.py
       # Basic CLI tests:
       - uw --version
       - uw --help
       # Check all major non-driver modes:
       - for x in config ecflow execute fs rocoto template; do uw $x --help; done
+      # Check run requirements vs upstream meta.json:
+      - python check_run_deps.py
       # Run upstream tests on source code:
       - bash run_upstream_tests.sh
     requirements:
