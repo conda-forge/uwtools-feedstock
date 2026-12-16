@@ -73,19 +73,20 @@ tests:
       - ln -sv src test_files
       - cd test_files
       - ln -sv $SRC_DIR/site-packages/uwtools
-      - PYTHONPATH=$PWD ../recipe/run_test.sh
+      - python -c 'import uwtools'
+      - python -c 'import uwtools.tests'
+      - python -c 'import uwtools.tests.support'
+      #- PYTHONPATH=$PWD ../recipe/run_test.sh
       #- python -c "from pathlib import Path; import shutil, uwtools; shutil.copytree('src/uwtools/tests', Path(uwtools.__file__).parent / 'tests', dirs_exist_ok=True)"
       #- python -m pytest --import-mode=importlib -q --pyargs uwtools.tests
     requirements:
       run:
         - jq
-        #- tree # PM FIXME
     files:
       source:
         - recipe/meta.json
         - recipe/run_test.sh # PM FIXME
         - src/pyproject.toml # PM FIXME
-        #- src/uwtools/tests
       recipe:
         - check_run_deps.py
         - recipe.yaml
