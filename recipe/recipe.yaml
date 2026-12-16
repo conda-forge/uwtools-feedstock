@@ -61,22 +61,18 @@ tests:
         - ${{ python_min }}.*
         - "*"
   - script:
-      # Check run requirements vs upstream meta.json:
-      - python check_run_deps.py
       # Basic CLI tests:
       - uw --version
       - uw --help
       # Check all major non-driver modes:
       - for x in config ecflow execute fs rocoto template; do uw $x --help; done
+      # Check run requirements vs upstream meta.json:
+      - python check_run_deps.py
       # Install dev packages from upstream meta.json:
       - jq -r '.packages.dev[]' recipe/meta.json | xargs -d '\n' conda install -y -q -c conda-forge
       - ln -sv src test_files
       - cd test_files
-      - ln -sv $SRC_DIR/site-packages/uwtools
-      - python -c 'import uwtools'
-      - python -c 'import uwtools.tests'
-      - python -c 'import uwtools.tests.support'
-      #- PYTHONPATH=$PWD ../recipe/run_test.sh
+      - ../recipe/run_test.sh
       #- python -c "from pathlib import Path; import shutil, uwtools; shutil.copytree('src/uwtools/tests', Path(uwtools.__file__).parent / 'tests', dirs_exist_ok=True)"
       #- python -m pytest --import-mode=importlib -q --pyargs uwtools.tests
     requirements:
@@ -85,8 +81,9 @@ tests:
     files:
       source:
         - recipe/meta.json
-        - recipe/run_test.sh # PM FIXME
-        - src/pyproject.toml # PM FIXME
+        - recipe/run_test.sh
+        - src/pyproject.toml
+        - src/uwtools
       recipe:
         - check_run_deps.py
         - recipe.yaml
