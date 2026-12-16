@@ -45,7 +45,7 @@ requirements:
 tests:
   - python:
       imports:
-        # Import all the API modules except for individual drivers:
+        # Import each of the API non-driver modules:
         - uwtools.api.config
         - uwtools.api.driver
         - uwtools.api.ecflow
@@ -57,14 +57,18 @@ tests:
         - uwtools.api.utils
       pip_check: true
       python_version:
-        # Test with both the min and max supported Python versions:
+        # Test with both min and max supported Python versions:
         - ${{ python_min }}.*
         - "*"
   - script:
+      # Check run requirements vs upstream meta.json:
       - python check_run_deps.py
+      # Basic CLI tests:
       - uw --version
       - uw --help
+      # Check all major non-driver modes:
       - for x in config ecflow execute fs rocoto template; do uw $x --help; done
+      # HERE
       #- python -c "from pathlib import Path; import shutil, uwtools; shutil.copytree('src/uwtools/tests', Path(uwtools.__file__).parent / 'tests', dirs_exist_ok=True)"
       #- python -m pytest --import-mode=importlib -q --pyargs uwtools.tests
     requirements:
