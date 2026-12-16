@@ -68,12 +68,14 @@ tests:
       - for x in config ecflow execute fs rocoto template; do uw $x --help; done
       # Check run requirements vs upstream meta.json:
       - python check_run_deps.py
-      # Install dev packages from upstream meta.json:
-      - jq -r '.packages.dev[]' recipe/meta.json | xargs -d '\n' conda install -y -q -c conda-forge
-      - ln -sv src test_files
-      - cd test_files
-      - echo -e '[tool.ruff.lint]\nignore = ["F402"]' >ruff.toml # FIXME
-      - ../recipe/run_test.sh
+      # Run upstream tests on downloaded code:
+      - bash run_upstream_tests.sh
+      ## Install dev packages from upstream meta.json:
+      #- jq -r '.packages.dev[]' recipe/meta.json | xargs -d '\n' conda install -y -q -c conda-forge
+      #- ln -sv src test_files
+      #- cd test_files
+      #- echo 'ignore = ["F402"]' >ruff.toml
+      #- ../recipe/run_test.sh
     requirements:
       run:
         - jq
@@ -86,6 +88,7 @@ tests:
       recipe:
         - check_run_deps.py
         - recipe.yaml
+        - run_upstream_tests.sh
 
 about:
   homepage: https://github.com/ufs-community/uwtools
