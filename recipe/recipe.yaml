@@ -27,8 +27,8 @@ build:
 
 requirements:
   host:
-    - python ${{ python_min }}.*
     - pip
+    - python ${{ python_min }}.*
     - setuptools
   run:
     - ecflow >=5.18,<5.20
@@ -68,7 +68,7 @@ tests:
       - for x in config ecflow execute fs rocoto template; do uw $x --help; done
       # Check run requirements vs upstream meta.json:
       - python check_run_deps.py
-      # Run upstream tests on downloaded code:
+      # Run upstream tests on source code:
       - bash run_upstream_tests.sh
     requirements:
       run:
