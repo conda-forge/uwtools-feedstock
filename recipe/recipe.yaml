@@ -68,7 +68,8 @@ tests:
       - uw --help
       # Check all major non-driver modes:
       - for x in config ecflow execute fs rocoto template; do uw $x --help; done
-      # Install upstream dev packages from meta.json:
+      # Install dev packages from upstream meta.json:
+      - conda config --add channels conda-forge
       - jq -r '.packages.dev[]' recipe/meta.json | xargs -d '\n' conda install -y -q --prefix "$PREFIX"
       - mypy --version
       #- python -c "from pathlib import Path; import shutil, uwtools; shutil.copytree('src/uwtools/tests', Path(uwtools.__file__).parent / 'tests', dirs_exist_ok=True)"
