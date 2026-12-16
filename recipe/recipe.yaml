@@ -14,8 +14,8 @@ source:
     - 0001-use-short-hostname-in-ssl-test.patch
 
 build:
-  number: 0
-  skip: win or match(python, "<3.11") or match(python, ">=3.15")
+  number: 1
+  noarch: python
   script:
     env:
       # setup.py resolves this relative to src, not the conda-forge recipe.
@@ -27,8 +27,8 @@ build:
 
 requirements:
   host:
-    - python
     - pip
+    - python ${{ python_min }}.*
     - setuptools
   run:
     - ecflow >=5.18,<5.20
@@ -37,7 +37,7 @@ requirements:
     - jinja2 >=3.0,<3.2
     - jsonschema >=4.17,<4.27
     - lxml >=5.2,<6.3
-    - python
+    - python >=${{ python_min }}
     - python-dateutil >=2.9,<3.1
     - pyyaml >=6.0,<6.2
     - requests >=2.32,<2.35
@@ -45,26 +45,44 @@ requirements:
 tests:
   - python:
       imports:
-        - uwtools
+        # Import each of the API non-driver modules:
         - uwtools.api.config
+        - uwtools.api.driver
         - uwtools.api.ecflow
+        - uwtools.api.execute
+        - uwtools.api.fs
+        - uwtools.api.logging
+        - uwtools.api.rocoto
         - uwtools.api.template
-        - uwtools.cli
+        - uwtools.api.utils
       pip_check: true
+      python_version:
+        # Test with both min and max supported Python versions:
+        - ${{ python_min }}.*
+        - "*"
   - script:
+      # Basic CLI tests:
       - uw --version
       - uw --help
-      - uw ecflow --help
-      - >-
-        python -c "from pathlib import Path; import shutil, uwtools;
-        shutil.copytree('src/uwtools/tests', Path(uwtools.__file__).parent / 'tests', dirs_exist_ok=True)"
-      - python -m pytest --import-mode=importlib -q --pyargs uwtools.tests
+      # Check all major non-driver modes:
+      - for x in config ecflow execute fs rocoto template; do uw $x --help; done
+      # Check run requirements vs upstream meta.json:
+      - python check_run_deps.py
+      # Run upstream tests on source code:
+      - bash run_upstream_tests.sh
     requirements:
       run:
-        - pytest
+        - jq
     files:
       source:
-        - src/uwtools/tests
+        - recipe/meta.json
+        - recipe/run_test.sh
+        - src/pyproject.toml
+        - src/uwtools
+      recipe:
+        - check_run_deps.py
+        - recipe.yaml
+        - run_upstream_tests.sh
 
 about:
   homepage: https://github.com/ufs-community/uwtools
