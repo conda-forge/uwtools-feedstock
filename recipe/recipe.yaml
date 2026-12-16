@@ -70,9 +70,9 @@ tests:
       - for x in config ecflow execute fs rocoto template; do uw $x --help; done
       # Install dev packages from upstream meta.json:
       - jq -r '.packages.dev[]' recipe/meta.json | xargs -d '\n' conda install -y -q -c conda-forge
-      - ln -sv src test_files
-      - cd test_files
-      - tree $SP_DIR/uwtools
+      #- ln -sv src test_files
+      #- cd test_files
+      - tree $SRC_DIR
       #- ln -sv $SP_DIR/uwtools
       #- ../recipe/run_test.sh
       #- python -c "from pathlib import Path; import shutil, uwtools; shutil.copytree('src/uwtools/tests', Path(uwtools.__file__).parent / 'tests', dirs_exist_ok=True)"
