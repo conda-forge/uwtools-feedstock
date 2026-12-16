@@ -55,6 +55,7 @@ tests:
         - ${{ python_min }}.*
         - "*"
   - script:
+      - python check_run_deps.py
       - uw --version
       - uw --help
       - uw ecflow --help
@@ -68,7 +69,11 @@ tests:
         - python ${{ python_min }}.*
     files:
       source:
+        - recipe/meta.json
         - src/uwtools/tests
+      recipe:
+        - check_run_deps.py
+        - recipe.yaml
 
 about:
   homepage: https://github.com/ufs-community/uwtools
