@@ -14,7 +14,7 @@ source:
     - 0001-use-short-hostname-in-ssl-test.patch
 
 build:
-  number: 0
+  number: 1
   noarch: python
   script:
     env:
