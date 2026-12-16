@@ -73,7 +73,7 @@ tests:
       - ln -sv src test_files
       - cd test_files
       - ln -sv $SRC_DIR/site-packages/uwtools
-      - ../recipe/run_test.sh
+      - PYTHONPATH=$PWD ../recipe/run_test.sh
       #- python -c "from pathlib import Path; import shutil, uwtools; shutil.copytree('src/uwtools/tests', Path(uwtools.__file__).parent / 'tests', dirs_exist_ok=True)"
       #- python -m pytest --import-mode=importlib -q --pyargs uwtools.tests
     requirements:
