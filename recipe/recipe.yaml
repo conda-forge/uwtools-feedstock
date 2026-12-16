@@ -70,12 +70,6 @@ tests:
       - python check_run_deps.py
       # Run upstream tests on downloaded code:
       - bash run_upstream_tests.sh
-      ## Install dev packages from upstream meta.json:
-      #- jq -r '.packages.dev[]' recipe/meta.json | xargs -d '\n' conda install -y -q -c conda-forge
-      #- ln -sv src test_files
-      #- cd test_files
-      #- echo 'ignore = ["F402"]' >ruff.toml
-      #- ../recipe/run_test.sh
     requirements:
       run:
         - jq
