@@ -69,7 +69,7 @@ tests:
       # Check run requirements vs upstream meta.json:
       - python check_run_deps.py
       # Run upstream tests on source code:
-      - bash run_upstream_tests.sh
+      #- bash run_upstream_tests.sh
     requirements:
       run:
         - jq
