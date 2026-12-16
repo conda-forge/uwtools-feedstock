@@ -70,15 +70,16 @@ tests:
       - for x in config ecflow execute fs rocoto template; do uw $x --help; done
       # Install dev packages from upstream meta.json:
       - jq -r '.packages.dev[]' recipe/meta.json | xargs -d '\n' conda install -y -q -c conda-forge
-      - echo $SRC_DIR # PM FIXME
-      - tree $SRC_DIR # PM_FIXME
-#       - env | sort # PM FIXME
+      - ln -sv src/ $SP_DIR/uwtools
+      - ls src/ # PM FIXME
+      - pushd src/
+      - ../recipe/run_test.sh
+      - popd
       #- python -c "from pathlib import Path; import shutil, uwtools; shutil.copytree('src/uwtools/tests', Path(uwtools.__file__).parent / 'tests', dirs_exist_ok=True)"
       #- python -m pytest --import-mode=importlib -q --pyargs uwtools.tests
     requirements:
       run:
         - jq
-        - tree # PM FIXME
     files:
       source:
         - recipe/meta.json
