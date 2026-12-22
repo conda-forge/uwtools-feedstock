@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "2.23.0"
+  version: "2.24.0"
 
 package:
   name: uwtools
@@ -9,12 +9,12 @@ package:
 
 source:
   url: https://github.com/ufs-community/uwtools/archive/refs/tags/v${{ version }}.tar.gz
-  sha256: 8f7956befa89018a009c0251e1486a3b42860fe4a8fefbaf3b186c6f3abdafa5
+  sha256: 6eb3cb772b0fbd05705a38123891e8a0c523e490f54c9bec9cec13a3fa7f49d0
   patches:
     - 0001-use-short-hostname-in-ssl-test.patch
 
 build:
-  number: 1
+  number: 0
   noarch: python
   script:
     env:
